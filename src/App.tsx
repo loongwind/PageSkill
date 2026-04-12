@@ -74,13 +74,17 @@ export default function App() {
     const savedId = localStorage.getItem('articlelayout_template')
     return allTemplates.find(t => t.id === savedId) || allTemplates[0]
   })
+  const [showImageCaption, setShowImageCaption] = useState(() => {
+    const saved = localStorage.getItem('pageskill_show_caption')
+    return saved ? saved === 'true' : false
+  })
   const [viewMode, setViewMode] = useState<ViewMode>('desktop')
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [posterOpen, setPosterOpen] = useState(false)
   const [darkMode, setDarkMode] = useState(false)
   const [toast, setToast] = useState<{ message: string; type: ToastType } | null>(null)
 
-  const previewHTML = useMemo(() => parseMarkdown(markdown), [markdown])
+  const previewHTML = useMemo(() => parseMarkdown(markdown, showImageCaption), [markdown, showImageCaption])
   const previewCSS = useMemo(() => generateTemplateCSS(template.styles), [template.styles])
 
   useEffect(() => {
@@ -93,6 +97,10 @@ export default function App() {
   useEffect(() => {
     localStorage.setItem('articlelayout_template', template.id)
   }, [template])
+
+  useEffect(() => {
+    localStorage.setItem('pageskill_show_caption', String(showImageCaption))
+  }, [showImageCaption])
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', darkMode)
@@ -258,6 +266,8 @@ export default function App() {
         onGeneratePoster={() => setPosterOpen(true)}
         darkMode={darkMode}
         onToggleDark={() => setDarkMode(!darkMode)}
+        showImageCaption={showImageCaption}
+        onToggleImageCaption={() => setShowImageCaption((prev) => !prev)}
       />
 
       <div className="flex-1 flex overflow-hidden">

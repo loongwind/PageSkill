@@ -62,11 +62,32 @@ marked.setOptions({
   breaks: true,
 })
 
+function escapeHtml(str: string): string {
+  return str
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;')
+}
 /**
  * Parse Markdown to raw HTML
  */
-export function parseMarkdown(markdown: string): string {
-  const rawHtml = marked.parse(markdown) as string
+export function parseMarkdown(markdown: string, showCaption = false): string {
+  const renderer = new marked.Renderer()
+  if (showCaption) {
+    ;(renderer as any).image = (href: string, title: string | null, text: string) => {
+      const caption = text || title || ''
+      const safeHref = escapeHtml(href || '')
+      const safeAlt = escapeHtml(text || '')
+      const safeTitle = escapeHtml(title || '')
+      if (caption) {
+        return `<figure><img src="${safeHref}" alt="${safeAlt}" title="${safeTitle}" /><figcaption>${escapeHtml(caption)}</figcaption></figure>`
+      }
+      return `<img src="${safeHref}" alt="${safeAlt}" title="${safeTitle}" />`
+    }
+  }
+  const rawHtml = marked.parse(markdown, { gfm: true, breaks: true, renderer }) as string
   return DOMPurify.sanitize(rawHtml, {
     ADD_TAGS: ['section', 'figure', 'figcaption'],
     ADD_ATTR: ['target', 'rel'],
@@ -207,12 +228,31 @@ export function generateTemplateCSS(styles: TemplateStyles): string {
     .article-preview p:has(img) {
       margin-top: 0;
       margin-bottom: 0;
-      line-height: 0;
+    }
+    .article-preview figure {
+      margin: 20px 0;
+      text-align: center;
+    }
+    .article-preview figure img {
+      margin: 0 auto;
+    }
+    .article-preview figcaption {
+      font-size: 0.85em;
+      color: ${styles.captionColor || '#888888'};
+      margin-top: 8px;
+      text-align: center;
     }
 
     .article-preview ul, .article-preview ol {
       padding-left: 24px;
       margin-bottom: ${styles.paragraphSpacing};
+      list-style-position: outside;
+    }
+    .article-preview ul {
+      list-style-type: disc;
+    }
+    .article-preview ol {
+      list-style-type: decimal;
     }
     .article-preview li {
       margin-bottom: 6px;

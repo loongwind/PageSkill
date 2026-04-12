@@ -35,6 +35,8 @@ interface HeaderProps {
   onGeneratePoster: ActionHandler
   darkMode: boolean
   onToggleDark: ActionHandler
+  showImageCaption: boolean
+  onToggleImageCaption: ActionHandler
 }
 
 export default function Header({
@@ -49,6 +51,8 @@ export default function Header({
   onGeneratePoster,
   darkMode,
   onToggleDark,
+  showImageCaption,
+  onToggleImageCaption,
 }: HeaderProps) {
   const [copiedType, setCopiedType] = useState<string | null>(null)
   const [copyingType, setCopyingType] = useState<string | null>(null)
@@ -178,6 +182,18 @@ export default function Header({
         </button>
 
         <div className="w-px h-5 bg-gray-200 mx-1" />
+
+        <button
+          onClick={() => void onToggleImageCaption()}
+          className={`px-2 py-1.5 rounded-lg text-xs font-medium transition-all ${
+            showImageCaption
+              ? 'bg-blue-50 text-blue-600'
+              : 'hover:bg-gray-100 text-gray-500'
+          }`}
+          title={showImageCaption ? '关闭图片描述' : '开启图片描述'}
+        >
+          图注
+        </button>
 
         <button
           onClick={() => void onToggleDark()}

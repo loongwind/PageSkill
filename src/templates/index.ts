@@ -62,6 +62,7 @@ export interface TemplateStyles {
   // Image
   imageRadius: string
   imageShadow: string
+  captionColor?: string
   
   // Table
   tableBorderColor: string
@@ -122,6 +123,7 @@ const baseStyles: TemplateStyles = {
   
   imageRadius: '8px',
   imageShadow: '0 2px 12px rgba(0,0,0,0.08)',
+  captionColor: '#888888',
   
   tableBorderColor: '#e2e8f0',
   tableHeaderBg: '#f8fafc',
