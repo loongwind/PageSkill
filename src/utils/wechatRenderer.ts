@@ -71,7 +71,7 @@ function generateWechatStyles(styles: TemplateStyles): WechatStyleMap {
     container: `
       max-width: ${styles.maxWidth};
       margin: 0 auto !important;
-      padding: ${styles.padding};
+      padding: 0 !important;
       font-family: ${styles.bodyFont};
       font-size: ${styles.bodySize};
       color: ${styles.bodyColor} !important;

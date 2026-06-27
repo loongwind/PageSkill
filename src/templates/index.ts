@@ -84,7 +84,7 @@ export interface TemplateStyles {
 const baseStyles: TemplateStyles = {
   backgroundColor: '#ffffff',
   maxWidth: '680px',
-  padding: '40px 32px',
+  padding: '40px 16px',
   
   titleFont: '"Noto Sans SC", sans-serif',
   titleSize: '28px',
@@ -173,7 +173,7 @@ export const literaryTemplate: Template = {
   styles: {
     ...baseStyles,
     backgroundColor: '#fefdf8',
-    padding: '48px 40px',
+    padding: '48px 20px',
     titleFont: '"Noto Serif SC", serif',
     titleSize: '30px',
     titleColor: '#44403c',
@@ -256,7 +256,7 @@ export const minimalTemplate: Template = {
   styles: {
     ...baseStyles,
     maxWidth: '640px',
-    padding: '48px 24px',
+    padding: '48px 12px',
     titleSize: '32px',
     titleWeight: '800',
     titleColor: '#111827',
@@ -288,7 +288,7 @@ export const magazineTemplate: Template = {
   styles: {
     ...baseStyles,
     maxWidth: '720px',
-    padding: '40px 36px',
+    padding: '40px 18px',
     titleFont: '"Noto Serif SC", serif',
     titleSize: '34px',
     titleWeight: '900',
@@ -331,7 +331,7 @@ export const storyTemplate: Template = {
     ...baseStyles,
     backgroundColor: '#faf7f2',
     maxWidth: '660px',
-    padding: '48px 36px',
+    padding: '48px 18px',
     titleFont: '"Noto Serif SC", serif',
     titleSize: '28px',
     titleColor: '#3c2415',
@@ -375,7 +375,7 @@ export const latepointTemplate: Template = {
   styles: {
     ...baseStyles,
     maxWidth: '700px',
-    padding: '16px 12px 36px 12px',
+    padding: '16px 6px 36px 6px',
     titleSize: '26px',
     titleWeight: '700',
     titleColor: '#1a1a1a',
@@ -419,7 +419,7 @@ export const financialTemplate: Template = {
     ...baseStyles,
     backgroundColor: '#fff1e5',
     maxWidth: '680px',
-    padding: '16px 20px 40px 20px',
+    padding: '16px 10px 40px 10px',
     titleFont: 'Georgia, "Times New Roman", Times, serif',
     titleSize: '38px',
     titleWeight: '600',
@@ -469,7 +469,7 @@ export const anthropicTemplate: Template = {
     ...baseStyles,
     backgroundColor: '#faf9f7',
     maxWidth: '700px',
-    padding: '20px 24px 40px 24px',
+    padding: '20px 12px 40px 12px',
     titleSize: '32px',
     titleWeight: '600',
     titleColor: '#C15F3C',
@@ -513,7 +513,7 @@ export const elegantTemplate: Template = {
   styles: {
     ...baseStyles,
     maxWidth: '720px',
-    padding: '12px 20px 30px 20px',
+    padding: '12px 10px 30px 10px',
     titleFont: '"Songti SC", "SimSun", Georgia, serif',
     titleSize: '26px',
     titleWeight: '400',
@@ -562,7 +562,7 @@ export const deepreadTemplate: Template = {
   styles: {
     ...baseStyles,
     maxWidth: '680px',
-    padding: '14px 12px 32px 12px',
+    padding: '14px 6px 32px 6px',
     titleSize: '26px',
     titleWeight: '700',
     titleColor: '#0a0a0a',
@@ -605,7 +605,7 @@ export const nytTemplate: Template = {
   styles: {
     ...baseStyles,
     maxWidth: '680px',
-    padding: '20px 12px 48px 12px',
+    padding: '20px 6px 48px 6px',
     titleFont: 'Georgia, "Times New Roman", Times, serif',
     titleSize: '42px',
     titleWeight: '700',
@@ -654,7 +654,7 @@ export const appleTemplate: Template = {
     ...baseStyles,
     backgroundColor: '#fbfbfd',
     maxWidth: '640px',
-    padding: '20px 12px 40px 12px',
+    padding: '20px 6px 40px 6px',
     titleSize: '32px',
     titleWeight: '600',
     titleColor: '#1d1d1f',
